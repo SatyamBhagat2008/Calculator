@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <style>
+        body {
+            background: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            background: #34495e;
+            padding: 20px;
+            border-radius: 15px;
+            width: 260px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .display {
+            width: 95%;
+            height: 40px;
+            background: #bdc3c7;
+            border-radius: 10px;
+            text-align: right;
+            padding: 10px;
+            font-size: 24px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 50px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #7f8c8d;
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .operator {
+            background: #f1c40f;
+            color: black;
+        }
+
+        .equal {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+        <div id="display" class="display">0</div>
+
+        <div class="buttons">
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="operator" onclick="append('/')">÷</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="operator" onclick="append('*')">×</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="operator" onclick="append('-')">−</button>
+
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button onclick="percent()" style="background:#f1c40f;">%</button>
+            <button class="operator" onclick="append('+')">+</button>
+            
+            <button onclick="clearDisplay()" style="background:#00be43;">AC</button>
+            <button onclick="backspace()" style="background:#e67e22;">⌫</button>
+            <button class="equal" onclick="calculate()" style="grid-column: span 2;" >=</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+
+        function append(value) {
+            if (display.innerText === "0") {
+                display.innerText = value;
+            } else {
+                display.innerText += value;
+            }
+        }
+
+        function calculate() {
+            try {
+                display.innerText = eval(display.innerText);
+            } catch {
+                display.innerText = "Error";
+            }
+        }
+
+        function clearDisplay() {
+            display.innerText = "0";
+        }
+
+        function backspace() {
+            if (display.innerText.length > 1) {
+                display.innerText = display.innerText.slice(0, -1);
+            } else {
+                display.innerText = "0";
+            }
+        } function percent() {
+                try {
+                    display.innerText = eval(display.innerText) / 100;
+                } catch {
+                    display.innerText = "Error";
+                }
+            }
+    
+    </script>
+
+</body>
+
+</html>
